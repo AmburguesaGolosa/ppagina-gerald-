@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Escolar Ricardo Moreno Cañas — Jicaral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:   #085041;
+      --green-mid:    #0F6E56;
+      --green-main:   #1D9E75;
+      --green-light:  #5DCAA5;
+      --green-pale:   #E1F5EE;
+      --amber-pale:   #FAEEDA;
+      --amber-dark:   #633806;
+      --blue-pale:    #E6F1FB;
+      --blue-dark:    #0C447C;
+      --bg-body:      #F4F7F5;
+      --bg-card:      #FFFFFF;
+      --bg-secondary: #EDF3F1;
+      --text-primary: #1a1a1a;
+      --text-secondary: #5a6a65;
+      --text-hint:    #8fa39d;
+      --border:       rgba(0,0,0,0.09);
+      --border-med:   rgba(0,0,0,0.16);
+      --radius-sm:    8px;
+      --radius-md:    12px;
+      --radius-lg:    16px;
+      --shadow-card:  0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      min-height: 100vh;
+      font-size: 16px;
+    }
+
+    /* ── LAYOUT ─────────────────────────────────── */
+    .page-wrapper { max-width: 880px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+    /* ── HEADER ─────────────────────────────────── */
+    .site-header {
+      background: linear-gradient(135deg, #085041 0%, #1D9E75 60%, #0F6E56 100%);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2rem 1.75rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .site-header::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .site-header::after {
+      content: '';
+      position: absolute; bottom: -30px; left: 80px;
+      width: 130px; height: 130px; border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .header-inner { position: relative; z-index: 1; }
+    .header-top { display: flex; align-items: center; gap: 14px; margin-bottom: 0.75rem; }
+    .header-icon {
+      width: 52px; height: 52px; border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; color: #fff; flex-shrink: 0;
+    }
+    .header-name h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(16px, 3vw, 22px);
+      font-weight: 700; color: #fff; line-height: 1.2;
+    }
+    .header-name p { font-size: 12px; color: rgba(255,255,255,0.72); margin-top: 3px; }
+    .header-tagline { font-size: 13.5px; color: rgba(255,255,255,0.85); font-style: italic; }
+
+    /* ── ACCESSIBILITY BAR ──────────────────────── */
+    .acc-bar {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+    .acc-bar-label { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px; }
+    .acc-btn {
+      font-size: 12px; padding: 5px 12px; border-radius: 20px;
+      border: 0.5px solid var(--border-med);
+      background: var(--bg-secondary);
+      color: var(--text-secondary); cursor: pointer;
+      font-family: 'Source Serif 4', serif;
+      display: flex; align-items: center; gap: 5px;
+      transition: background 0.18s, color 0.18s;
+    }
+    .acc-btn:hover { background: #d4ede6; color: var(--green-dark); }
+    .acc-btn.on { background: var(--green-mid); color: #fff; border-color: var(--green-mid); }
+
+    /* ── NAVIGATION ─────────────────────────────── */
+    .main-nav {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .nav-btn {
+      display: flex; align-items: center; gap: 7px;
+      padding: 8px 16px; border-radius: 24px;
+      border: 0.5px solid var(--border-med);
+      background: var(--bg-card);
+      font-size: 13.5px; font-family: 'Source Serif 4', serif;
+      color: var(--text-secondary); cursor: pointer;
+      transition: all 0.18s;
+      box-shadow: var(--shadow-card);
+    }
+    .nav-btn:hover { background: var(--green-pale); color: var(--green-dark); border-color: var(--green-light); }
+    .nav-btn.active { background: var(--green-mid); color: #fff; border-color: var(--green-mid); }
+    .nav-btn i { font-size: 15px; }
+
+    /* ── SECTIONS ───────────────────────────────── */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px; font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 1rem;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .section-title i { color: var(--green-main); font-size: 20px; }
+
+    /* ── SEARCH BAR ─────────────────────────────── */
+    .search-bar {
+      display: flex; gap: 8px;
+      background: var(--bg-card);
+      border: 0.5px solid var(--border-med);
+      border-radius: var(--radius-md);
+      padding: 10px 14px; align-items: center;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+    .search-bar i { color: var(--text-hint); font-size: 19px; }
+    .search-bar input {
+      border: none; background: transparent; flex: 1;
+      font-size: 14px; font-family: 'Source Serif 4', serif;
+      color: var(--text-primary); outline: none;
+    }
+    .search-bar input::placeholder { color: var(--text-hint); }
+    .search-clear {
+      background: none; border: none; cursor: pointer;
+      color: var(--text-hint); font-size: 16px;
+      padding: 2px; line-height: 1;
+    }
+
+    /* ── FILTERS ────────────────────────────────── */
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .filter-btn {
+      font-size: 12px; padding: 5px 14px; border-radius: 20px;
+      border: 0.5px solid var(--border);
+      background: var(--bg-card); color: var(--text-secondary); cursor: pointer;
+      font-family: 'Source Serif 4', serif;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--green-light); color: var(--green-dark); }
+    .filter-btn.active { background: var(--green-pale); color: var(--green-dark); border-color: var(--green-light); font-weight: 600; }
+
+    /* ── BOOKS GRID ─────────────────────────────── */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 12px; margin-bottom: 1.5rem;
+    }
+    .book-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden; cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-card);
+    }
+    .book-card:hover { border-color: var(--green-main); box-shadow: 0 4px 20px rgba(29,158,117,0.15); }
+    .book-card:focus { outline: 2px solid var(--green-main); outline-offset: 2px; }
+    .book-cover {
+      height: 92px; display: flex; align-items: center;
+      justify-content: center; font-size: 30px;
+    }
+    .book-info { padding: 9px 11px 11px; }
+    .book-title { font-size: 12px; font-weight: 600; line-height: 1.3; margin-bottom: 3px; color: var(--text-primary); }
+    .book-author { font-size: 11px; color: var(--text-secondary); margin-bottom: 7px; }
+    .book-meta { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .badge {
+      font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 600; white-space: nowrap;
+    }
+    .badge-ok { background: var(--green-pale); color: var(--green-dark); }
+    .badge-loan { background: var(--amber-pale); color: var(--amber-dark); }
+    .badge-digital { background: var(--blue-pale); color: var(--blue-dark); }
+    .reserve-btn {
+      font-size: 10px; padding: 4px 10px; border-radius: 7px;
+      background: var(--green-mid); color: #fff; border: none;
+      cursor: pointer; font-family: 'Source Serif 4', serif;
+      transition: background 0.15s;
+    }
+    .reserve-btn:hover { background: var(--green-dark); }
+    .no-results { color: var(--text-secondary); font-size: 13px; grid-column: 1/-1; padding: 1rem 0; }
+
+    /* ── DIGITAL RESOURCES ──────────────────────── */
+    .digital-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px; margin-bottom: 1.5rem;
+    }
+    .digital-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.2s;
+      box-shadow: var(--shadow-card);
+    }
+    .digital-card:hover { border-color: var(--green-main); }
+    .digital-card:focus { outline: 2px solid var(--green-main); outline-offset: 2px; }
+    .digital-icon {
+      width: 44px; height: 44px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .digital-icon.ebook { background: var(--blue-pale); color: #185FA5; }
+    .digital-icon.audio { background: var(--green-pale); color: var(--green-mid); }
+    .digital-title { font-size: 13px; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+    .digital-meta { font-size: 11px; color: var(--text-secondary); }
+    .digital-btn {
+      font-size: 11px; padding: 5px 12px; border-radius: 8px; border: none;
+      background: var(--green-main); color: #fff;
+      cursor: pointer; font-family: 'Source Serif 4', serif;
+      align-self: flex-start; margin-top: auto;
+      transition: background 0.15s;
+    }
+    .digital-btn:hover { background: var(--green-dark); }
+
+    /* ── EVENTS ─────────────────────────────────── */
+    .events-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+    .event-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex; gap: 14px; align-items: flex-start;
+      box-shadow: var(--shadow-card);
+    }
+    .event-date {
+      min-width: 50px; text-align: center;
+      background: var(--green-mid); color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 7px 6px; flex-shrink: 0;
+    }
+    .event-day { font-size: 22px; font-weight: 700; font-family: 'Playfair Display', serif; line-height: 1; }
+    .event-month { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.88; margin-top: 2px; }
+    .event-info { flex: 1; min-width: 0; }
+    .event-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--text-primary); }
+    .event-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 8px; }
+    .event-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .event-tag { font-size: 10px; padding: 2px 9px; border-radius: 10px; background: var(--green-pale); color: var(--green-dark); font-weight: 500; }
+    .notify-btn {
+      font-size: 11.5px; padding: 6px 14px; border-radius: 9px;
+      border: 1px solid var(--green-main);
+      background: transparent; color: var(--green-main);
+      cursor: pointer; white-space: nowrap;
+      font-family: 'Source Serif 4', serif; flex-shrink: 0;
+      transition: all 0.18s; align-self: flex-start; margin-top: 2px;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .notify-btn:hover { background: var(--green-pale); }
+    .notify-btn.on { background: var(--green-mid); color: #fff; border-color: var(--green-mid); }
+
+    /* ── LOANS ──────────────────────────────────── */
+    .loans-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+    .loan-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex; gap: 12px; align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+    .loan-emoji { font-size: 30px; flex-shrink: 0; }
+    .loan-info { flex: 1; min-width: 0; }
+    .loan-title { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
+    .loan-author { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+    .loan-due {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11.5px; margin-top: 5px;
+    }
+    .loan-due.ok { color: var(--green-mid); }
+    .loan-due.warn { color: #BA7517; }
+    .renew-btn {
+      font-size: 12px; padding: 7px 16px; border-radius: 9px; border: none;
+      background: var(--green-mid); color: #fff; cursor: pointer; white-space: nowrap;
+      font-family: 'Source Serif 4', serif; flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .renew-btn:hover { background: var(--green-dark); }
+    .renew-btn.done { background: var(--green-pale); color: var(--green-dark); border: 1px solid var(--green-light); cursor: default; }
+
+    /* ── CONTACT ─────────────────────────────────── */
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px; margin-bottom: 1.5rem;
+    }
+    .contact-option {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 14px; cursor: pointer; text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-card);
+    }
+    .contact-option:hover { border-color: var(--green-main); box-shadow: 0 4px 18px rgba(29,158,117,0.13); }
+    .contact-option:focus { outline: 2px solid var(--green-main); outline-offset: 2px; }
+    .contact-option i { font-size: 30px; color: var(--green-main); margin-bottom: 9px; display: block; }
+    .contact-label { font-size: 13.5px; font-weight: 600; margin-bottom: 4px; color: var(--text-primary); }
+    .contact-desc { font-size: 11px; color: var(--text-secondary); }
+
+    .msg-box {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .msg-box-title { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 14px; }
+    .form-label { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 5px; margin-top: 10px; }
+    .form-label:first-of-type { margin-top: 0; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 9px 12px;
+      border: 0.5px solid var(--border-med);
+      border-radius: var(--radius-sm);
+      font-family: 'Source Serif 4', serif;
+      font-size: 14px; color: var(--text-primary);
+      background: var(--bg-body);
+      outline: none; transition: border-color 0.18s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--green-main);
+      background: #fff;
+    }
+    .form-textarea { resize: vertical; min-height: 90px; }
+    .send-btn {
+      margin-top: 14px;
+      background: var(--green-mid); color: #fff; border: none;
+      padding: 10px 24px; border-radius: var(--radius-sm);
+      font-size: 14px; cursor: pointer;
+      font-family: 'Source Serif 4', serif;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: background 0.15s;
+    }
+    .send-btn:hover { background: var(--green-dark); }
+
+    /* ── TOAST ──────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px;
+      background: var(--green-dark); color: #fff;
+      padding: 11px 20px; border-radius: var(--radius-sm);
+      font-size: 13.5px; font-family: 'Source Serif 4', serif;
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none; z-index: 9999;
+      max-width: 320px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ── LARGE TEXT MODE ────────────────────────── */
+    body.large-text { font-size: 19px; }
+    body.large-text .book-title { font-size: 13px; }
+    body.large-text .event-desc { font-size: 14px; }
+
+    /* ── HIGH CONTRAST MODE ─────────────────────── */
+    body.high-contrast { --bg-body: #fff; --bg-card: #fff; --text-primary: #000; --text-secondary: #1a1a1a; --border: #000; }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 560px) {
+      .page-wrapper { padding: 1rem 0.75rem 2rem; }
+      .site-header { padding: 1.5rem 1.25rem; }
+      .books-grid { grid-template-columns: repeat(2, 1fr); }
+      .event-card { flex-wrap: wrap; }
+      .notify-btn { width: 100%; justify-content: center; }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="header-icon" aria-hidden="true"><i class="ti ti-books"></i></div>
+        <div class="header-name">
+          <h1>Biblioteca Ricardo Moreno Cañas</h1>
+          <p>Escuela de Jicaral · Puntarenas, Costa Rica</p>
+        </div>
+      </div>
+      <p class="header-tagline">Tu portal de acceso al conocimiento y la cultura de Jicaral</p>
+    </div>
+  </header>
+
+  <!-- ACCESSIBILITY BAR -->
+  <div class="acc-bar" role="toolbar" aria-label="Opciones de accesibilidad">
+    <span class="acc-bar-label"><i class="ti ti-accessible" aria-hidden="true"></i> Accesibilidad:</span>
+    <button class="acc-btn" id="btn-tts" onclick="toggleAcc('tts',this)" aria-pressed="false">
+      <i class="ti ti-volume" aria-hidden="true"></i> Texto a voz
+    </button>
+    <button class="acc-btn" id="btn-large" onclick="toggleAcc('large',this)" aria-pressed="false">
+      <i class="ti ti-zoom-in" aria-hidden="true"></i> Texto grande
+    </button>
+    <button class="acc-btn" id="btn-contrast" onclick="toggleAcc('contrast',this)" aria-pressed="false">
+      <i class="ti ti-contrast" aria-hidden="true"></i> Alto contraste
+    </button>
+    <button class="acc-btn" id="btn-keyboard" onclick="toggleAcc('keyboard',this)" aria-pressed="false">
+      <i class="ti ti-keyboard" aria-hidden="true"></i> Navegación por teclado
+    </button>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="main-nav" role="navigation" aria-label="Menú principal">
+    <button class="nav-btn active" onclick="showSection('buscar',this)" aria-current="page">
+      <i class="ti ti-search" aria-hidden="true"></i> Buscar libros
+    </button>
+    <button class="nav-btn" onclick="showSection('digital',this)">
+      <i class="ti ti-device-tablet" aria-hidden="true"></i> Recursos digitales
+    </button>
+    <button class="nav-btn" onclick="showSection('eventos',this)">
+      <i class="ti ti-calendar-event" aria-hidden="true"></i> Eventos
+    </button>
+    <button class="nav-btn" onclick="showSection('prestamos',this)">
+      <i class="ti ti-refresh" aria-hidden="true"></i> Mis préstamos
+    </button>
+    <button class="nav-btn" onclick="showSection('contacto',this)">
+      <i class="ti ti-message-circle" aria-hidden="true"></i> Contacto
+    </button>
+  </nav>
+
+  <!-- ─── SECCIÓN 1: BUSCAR LIBROS ─── -->
+  <section id="sec-buscar" class="section active" aria-label="Búsqueda de libros">
+    <div class="search-bar" role="search">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input type="text" id="search-input" placeholder="Buscar por título, autor o tema..." oninput="filterBooks()" aria-label="Buscar libros en el catálogo" />
+      <button class="search-clear" onclick="clearSearch()" aria-label="Limpiar búsqueda">
+        <i class="ti ti-x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="filter-row" role="group" aria-label="Filtrar por categoría">
+      <button class="filter-btn active" onclick="setFilter('todos',this)">Todos</button>
+      <button class="filter-btn" onclick="setFilter('literatura',this)">Literatura</button>
+      <button class="filter-btn" onclick="setFilter('ciencias',this)">Ciencias</button>
+      <button class="filter-btn" onclick="setFilter('historia',this)">Historia</button>
+      <button class="filter-btn" onclick="setFilter('infantil',this)">Infantil</button>
+      <button class="filter-btn" onclick="setFilter('arte',this)">Arte y Cultura</button>
+    </div>
+    <div class="books-grid" id="books-grid" role="list" aria-label="Catálogo de libros"></div>
+  </section>
+
+  <!-- ─── SECCIÓN 2: RECURSOS DIGITALES ─── -->
+  <section id="sec-digital" class="section" aria-label="Recursos digitales">
+    <p class="section-title"><i class="ti ti-book" aria-hidden="true"></i> E-books disponibles</p>
+    <div class="digital-grid" id="ebooks-grid" role="list"></div>
+    <p class="section-title"><i class="ti ti-headphones" aria-hidden="true"></i> Audiolibros</p>
+    <div class="digital-grid" id="audio-grid" role="list"></div>
+  </section>
+
+  <!-- ─── SECCIÓN 3: EVENTOS ─── -->
+  <section id="sec-eventos" class="section" aria-label="Eventos y talleres">
+    <p class="section-title"><i class="ti ti-calendar" aria-hidden="true"></i> Próximos eventos y talleres</p>
+    <div class="events-list" id="events-list" role="list"></div>
+  </section>
+
+  <!-- ─── SECCIÓN 4: MIS PRÉSTAMOS ─── -->
+  <section id="sec-prestamos" class="section" aria-label="Renovar préstamos">
+    <p class="section-title"><i class="ti ti-book-2" aria-hidden="true"></i> Mis libros en préstamo</p>
+    <div class="loans-list" id="loans-list" role="list"></div>
+  </section>
+
+  <!-- ─── SECCIÓN 5: CONTACTO ─── -->
+  <section id="sec-contacto" class="section" aria-label="Contactar con la biblioteca">
+    <p class="section-title"><i class="ti ti-message-dots" aria-hidden="true"></i> Comunícate con nosotros</p>
+    <div class="contact-grid" role="list">
+      <div class="contact-option" role="listitem" tabindex="0" onclick="showToast('Iniciando chat en vivo...')" onkeypress="if(event.key==='Enter')showToast('Iniciando chat en vivo...')">
+        <i class="ti ti-messages" aria-hidden="true"></i>
+        <div class="contact-label">Chat en vivo</div>
+        <div class="contact-desc">Lun–Vie 8am–4pm</div>
+      </div>
+      <div class="contact-option" role="listitem" tabindex="0" onclick="showToast('Abriendo cliente de correo...')" onkeypress="if(event.key==='Enter')showToast('Abriendo cliente de correo...')">
+        <i class="ti ti-mail" aria-hidden="true"></i>
+        <div class="contact-label">Correo electrónico</div>
+        <div class="contact-desc">biblioteca@ricardomoreno.cr</div>
+      </div>
+      <div class="contact-option" role="listitem" tabindex="0" onclick="showToast('Llamando a la biblioteca...')" onkeypress="if(event.key==='Enter')showToast('Llamando a la biblioteca...')">
+        <i class="ti ti-phone" aria-hidden="true"></i>
+        <div class="contact-label">Teléfono</div>
+        <div class="contact-desc">2650-0XXX</div>
+      </div>
+      <div class="contact-option" role="listitem" tabindex="0" onclick="showToast('Abriendo WhatsApp...')" onkeypress="if(event.key==='Enter')showToast('Abriendo WhatsApp...')">
+        <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>
+        <div class="contact-label">WhatsApp</div>
+        <div class="contact-desc">Consultas rápidas</div>
+      </div>
+    </div>
+
+    <div class="msg-box">
+      <p class="msg-box-title">Enviar un mensaje</p>
+      <label class="form-label" for="msg-nombre">Nombre completo</label>
+      <input class="form-input" type="text" id="msg-nombre" placeholder="Tu nombre" aria-required="true" />
+
+      <label class="form-label" for="msg-tipo">Tipo de usuario</label>
+      <select class="form-select" id="msg-tipo" aria-required="true">
+        <option value="">Selecciona...</option>
+        <option>Estudiante</option>
+        <option>Docente</option>
+        <option>Padre / Madre de familia</option>
+        <option>Comunidad</option>
+      </select>
+
+      <label class="form-label" for="msg-tema">Tema de consulta</label>
+      <select class="form-select" id="msg-tema" aria-required="true">
+        <option value="">Selecciona un tema...</option>
+        <option>Disponibilidad de libro</option>
+        <option>Orientación bibliográfica</option>
+        <option>Préstamo de dispositivos</option>
+        <option>Inscripción a taller o evento</option>
+        <option>Soporte con recursos digitales</option>
+        <option>Otro</option>
+      </select>
+
+      <label class="form-label" for="msg-texto">Mensaje</label>
+      <textarea class="form-textarea" id="msg-texto" placeholder="Escribe tu consulta aquí..." aria-required="true"></textarea>
+
+      <button class="send-btn" onclick="sendMessage()">
+        <i class="ti ti-send" aria-hidden="true"></i> Enviar mensaje
+      </button>
+    </div>
+  </section>
+
+</div><!-- /page-wrapper -->
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* ═══════════════════════════
+     DATOS
+  ═══════════════════════════ */
+  const books = [
+    { emoji:'📚', title:'La Vorágine', author:'J.E. Rivera', cat:'literatura', status:'available' },
+    { emoji:'🌿', title:'Mamita Yunai', author:'C.L. Fallas', cat:'literatura', status:'available' },
+    { emoji:'📖', title:'Don Quijote de la Mancha', author:'Cervantes', cat:'literatura', status:'digital' },
+    { emoji:'🌺', title:'Cuentos Ticos', author:'Varios autores', cat:'literatura', status:'available' },
+    { emoji:'🔬', title:'Biología 7°', author:'MEP', cat:'ciencias', status:'loan' },
+    { emoji:'🦋', title:'Fauna de Costa Rica', author:'MINAE', cat:'ciencias', status:'available' },
+    { emoji:'🌱', title:'Ecología Tropical', author:'OTS', cat:'ciencias', status:'available' },
+    { emoji:'🏛️', title:'Historia de Puntarenas', author:'Varios', cat:'historia', status:'available' },
+    { emoji:'🌍', title:'Estudios Sociales 9°', author:'MEP', cat:'historia', status:'loan' },
+    { emoji:'🦅', title:'Costa Rica Precolombina', author:'M. León', cat:'historia', status:'available' },
+    { emoji:'🐢', title:'Cuentos del Bosque', author:'A. Quesada', cat:'infantil', status:'available' },
+    { emoji:'🌈', title:'Colores y Figuras', author:'Varios', cat:'infantil', status:'available' },
+    { emoji:'🐸', title:'Animales de Jicaral', author:'Edu. Ambiental', cat:'infantil', status:'available' },
+    { emoji:'🎨', title:'Arte Precolombino CR', author:'MUCR', cat:'arte', status:'available' },
+    { emoji:'🎵', title:'Música Costarricense', author:'MCJD', cat:'arte', status:'available' },
+    { emoji:'🖌️', title:'Historia del Arte', author:'E.H. Gombrich', cat:'arte', status:'digital' },
+  ];
+
+  const ebooks = [
+    { title:'Cuentos de la Selva', desc:'Horacio Quiroga · 88 págs.', icon:'ti-file-text' },
+    { title:'Geografía de Costa Rica', desc:'MEP · 210 págs.', icon:'ti-map' },
+    { title:'Matemáticas 8° Grado', desc:'MEP · 320 págs.', icon:'ti-calculator' },
+    { title:'Historia Natural', desc:'Charles Darwin · 156 págs.', icon:'ti-plant-2' },
+    { title:'El Principito', desc:'Saint-Exupéry · 96 págs.', icon:'ti-star' },
+  ];
+
+  const audiobooks = [
+    { title:'Leyendas de Costa Rica', desc:'1h 45min · Narración oral', icon:'ti-headphones' },
+    { title:'El Principito', desc:'52 min · Antoine de Saint-Exupéry', icon:'ti-star' },
+    { title:'Fábulas de Esopo', desc:'1h 12min · Contenido infantil', icon:'ti-duck' },
+    { title:'Crónicas de Jicaral', desc:'38 min · Historia local', icon:'ti-history' },
+  ];
+
+  const events = [
+    {
+      day:'10', month:'JUN',
+      title:'Taller de Lectura Creativa',
+      desc:'Para estudiantes de primaria. Exploraremos la narrativa oral y escrita inspirada en la naturaleza y las tradiciones de Jicaral.',
+      tags:['Primaria','Gratuito','Cupos limitados']
+    },
+    {
+      day:'18', month:'JUN',
+      title:'Club de Ciencias y Libros',
+      desc:'Sesión mensual del club científico escolar. Presentación de lecturas sobre biodiversidad costarricense y el ecosistema del Golfo de Nicoya.',
+      tags:['Secundaria','Gratuito']
+    },
+    {
+      day:'24', month:'JUN',
+      title:'Noche de Cuentos Indígenas',
+      desc:'Narración de tradiciones chorotega y brunca. Actividad familiar en el patio de la escuela. Se recomienda llegar 15 min antes.',
+      tags:['Familiar','Cultura','Gratuito']
+    },
+    {
+      day:'05', month:'JUL',
+      title:'Taller: Introducción a los E-books',
+      desc:'Capacitación práctica para docentes sobre el uso de la biblioteca digital, e-books y audiolibros disponibles en el portal escolar.',
+      tags:['Docentes','Digital','Certificado']
+    },
+    {
+      day:'12', month:'JUL',
+      title:'Feria del Libro Escolar',
+      desc:'Exposición e intercambio de libros entre estudiantes. Traé un libro en buen estado y llevate otro. Participan todas las secciones.',
+      tags:['Toda la escuela','Intercambio']
+    },
+  ];
+
+  const loans = [
+    { emoji:'📗', title:'Matemáticas 9° Grado', author:'Ministerio de Educación', due:'12 jun 2025', warn:false, id:0, renewed:false },
+    { emoji:'📘', title:'Química General', author:'Chang, Raymond', due:'08 jun 2025', warn:true, id:1, renewed:false },
+    { emoji:'📙', title:'El Gallo de la Cresta Roja', author:'Quince Duncan', due:'20 jun 2025', warn:false, id:2, renewed:false },
+  ];
+
+  let activeFilter = 'todos';
+  const notifiedEvents = new Set();
+  let ttsEnabled = false;
+  let toastTimer = null;
+
+  /* ═══════════════════════════
+     RENDER LIBROS
+  ═══════════════════════════ */
+  function renderBooks(filter, query) {
+    const grid = document.getElementById('books-grid');
+    const q = (query || '').toLowerCase().trim();
+    const filtered = books.filter(b =>
+      (filter === 'todos' || b.cat === filter) &&
+      (!q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q))
+    );
+    if (!filtered.length) {
+      grid.innerHTML = '<p class="no-results">No se encontraron resultados para tu búsqueda.</p>';
+      return;
+    }
+    const coverBg = { available:'#E1F5EE', loan:'#FAEEDA', digital:'#E6F1FB' };
+    grid.innerHTML = filtered.map(b => `
+      <div class="book-card" role="listitem" tabindex="0"
+           aria-label="${b.title} por ${b.author}, ${b.status==='available'?'disponible':b.status==='loan'?'en préstamo':'versión digital'}"
+           onkeypress="if(event.key==='Enter')reserveBook('${b.title}')">
+        <div class="book-cover" style="background:${coverBg[b.status]}">${b.emoji}</div>
+        <div class="book-info">
+          <div class="book-title">${b.title}</div>
+          <div class="book-author">${b.author}</div>
+          <div class="book-meta">
+            <span class="badge ${b.status==='available'?'badge-ok':b.status==='loan'?'badge-loan':'badge-digital'}">
+              ${b.status==='available'?'Disponible':b.status==='loan'?'Prestado':'Digital'}
+            </span>
+            ${b.status==='available'
+              ? `<button class="reserve-btn" onclick="reserveBook('${b.title}')">Reservar</button>`
+              : b.status==='digital'
+              ? `<button class="reserve-btn" onclick="showToast('Accediendo a versión digital...')">Abrir</button>`
+              : ''
+            }
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* ═══════════════════════════
+     RENDER DIGITALES
+  ═══════════════════════════ */
+  function renderDigital() {
+    document.getElementById('ebooks-grid').innerHTML = ebooks.map(e => `
+      <div class="digital-card" role="listitem" tabindex="0"
+           onkeypress="if(event.key==='Enter')showToast('Abriendo ${e.title}...')">
+        <div class="digital-icon ebook" aria-hidden="true"><i class="ti ${e.icon}"></i></div>
+        <div class="digital-title">${e.title}</div>
+        <div class="digital-meta">${e.desc}</div>
+        <button class="digital-btn" onclick="showToast('Abriendo ${e.title}...')">Acceder</button>
+      </div>
+    `).join('');
+
+    document.getElementById('audio-grid').innerHTML = audiobooks.map(a => `
+      <div class="digital-card" role="listitem" tabindex="0"
+           onkeypress="if(event.key==='Enter')showToast('Reproduciendo ${a.title}...')">
+        <div class="digital-icon audio" aria-hidden="true"><i class="ti ${a.icon}"></i></div>
+        <div class="digital-title">${a.title}</div>
+        <div class="digital-meta">${a.desc}</div>
+        <button class="digital-btn" onclick="showToast('Reproduciendo ${a.title}...')">
+          <i class="ti ti-player-play" aria-hidden="true"></i> Escuchar
+        </button>
+      </div>
+    `).join('');
+  }
+
+  /* ═══════════════════════════
+     RENDER EVENTOS
+  ═══════════════════════════ */
+  function renderEvents() {
+    document.getElementById('events-list').innerHTML = events.map((ev, i) => `
+      <div class="event-card" role="listitem">
+        <div class="event-date" aria-label="Fecha: ${ev.day} de ${ev.month}">
+          <div class="event-day">${ev.day}</div>
+          <div class="event-month">${ev.month}</div>
+        </div>
+        <div class="event-info">
+          <div class="event-title">${ev.title}</div>
+          <div class="event-desc">${ev.desc}</div>
+          <div class="event-tags">${ev.tags.map(t=>`<span class="event-tag">${t}</span>`).join('')}</div>
+        </div>
+        <button class="notify-btn ${notifiedEvents.has(i)?'on':''}"
+          onclick="toggleNotify(${i},this)"
+          aria-pressed="${notifiedEvents.has(i)}"
+          aria-label="${notifiedEvents.has(i)?'Cancelar inscripción al evento':'Inscribirse al evento'} ${ev.title}">
+          <i class="ti ${notifiedEvents.has(i)?'ti-bell-check':'ti-bell'}" aria-hidden="true"></i>
+          ${notifiedEvents.has(i)?'Inscrito':'Inscribirse'}
+        </button>
+      </div>
+    `).join('');
+  }
+
+  /* ═══════════════════════════
+     RENDER PRÉSTAMOS
+  ═══════════════════════════ */
+  function renderLoans() {
+    document.getElementById('loans-list').innerHTML = loans.map(l => `
+      <div class="loan-card" role="listitem">
+        <div class="loan-emoji" aria-hidden="true">${l.emoji}</div>
+        <div class="loan-info">
+          <div class="loan-title">${l.title}</div>
+          <div class="loan-author">${l.author}</div>
+          <div class="loan-due ${(l.warn && !l.renewed)?'warn':'ok'}">
+            <i class="ti ti-calendar" aria-hidden="true"></i>
+            Vence: ${l.due}
+            ${(l.warn && !l.renewed) ? '<span style="margin-left:4px;font-weight:600;">· Próximo a vencer</span>' : ''}
+            ${l.renewed ? '<span style="margin-left:4px;">· Renovado</span>' : ''}
+          </div>
+        </div>
+        <button class="renew-btn ${l.renewed?'done':''}"
+          onclick="renewLoan(${l.id})"
+          ${l.renewed?'disabled':''} aria-label="Renovar préstamo del libro ${l.title}">
+          ${l.renewed?'<i class="ti ti-check"></i> Renovado':'Renovar'}
+        </button>
+      </div>
+    `).join('');
+  }
+
+  /* ═══════════════════════════
+     INTERACCIONES
+  ═══════════════════════════ */
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
+    document.getElementById('sec-' + id).classList.add('active');
+    btn.classList.add('active');
+    btn.setAttribute('aria-current', 'page');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function filterBooks() {
+    const q = document.getElementById('search-input').value;
+    renderBooks(activeFilter, q);
+  }
+
+  function clearSearch() {
+    document.getElementById('search-input').value = '';
+    filterBooks();
+  }
+
+  function setFilter(f, btn) {
+    activeFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterBooks();
+  }
+
+  function reserveBook(title) {
+    showToast('✓ Reserva realizada: "' + title + '"');
+  }
+
+  function renewLoan(id) {
+    const loan = loans.find(l => l.id === id);
+    if (loan && !loan.renewed) {
+      loan.renewed = true;
+      renderLoans();
+      showToast('✓ Préstamo renovado por 7 días adicionales');
+    }
+  }
+
+  function toggleNotify(i, btn) {
+    if (notifiedEvents.has(i)) {
+      notifiedEvents.delete(i);
+      showToast('Inscripción cancelada para este evento.');
+    } else {
+      notifiedEvents.add(i);
+      showToast('✓ Te inscribiste al evento. ¡Te notificaremos pronto!');
+    }
+    renderEvents();
+  }
+
+  function sendMessage() {
+    const nombre = document.getElementById('msg-nombre').value.trim();
+    const tipo   = document.getElementById('msg-tipo').value;
+    const tema   = document.getElementById('msg-tema').value;
+    const texto  = document.getElementById('msg-texto').value.trim();
+    if (!nombre || !tipo || !tema || !texto) {
+      showToast('Por favor completa todos los campos antes de enviar.');
+      return;
+    }
+    showToast('✓ Mensaje enviado. Te responderemos pronto, ' + nombre + '.');
+    document.getElementById('msg-nombre').value = '';
+    document.getElementById('msg-tipo').value   = '';
+    document.getElementById('msg-tema').value   = '';
+    document.getElementById('msg-texto').value  = '';
+  }
+
+  /* ═══════════════════════════
+     ACCESIBILIDAD
+  ═══════════════════════════ */
+  function toggleAcc(type, btn) {
+    const isOn = !btn.classList.contains('on');
+    btn.classList.toggle('on', isOn);
+    btn.setAttribute('aria-pressed', isOn);
+
+    if (type === 'tts') {
+      ttsEnabled = isOn;
+      showToast(isOn ? 'Texto a voz activado' : 'Texto a voz desactivado');
+      if (isOn) speak('Texto a voz activado. Pasa el cursor sobre el contenido para escucharlo.');
+    }
+    if (type === 'large') {
+      document.body.classList.toggle('large-text', isOn);
+      showToast(isOn ? 'Texto grande activado' : 'Tamaño de texto normal restaurado');
+    }
+    if (type === 'contrast') {
+      document.body.classList.toggle('high-contrast', isOn);
+      showToast(isOn ? 'Alto contraste activado' : 'Contraste normal restaurado');
+    }
+    if (type === 'keyboard') {
+      showToast(isOn ? 'Navegación por teclado activada. Usa Tab y Enter.' : 'Navegación por teclado desactivada');
+    }
+  }
+
+  function speak(text) {
+    if ('speechSynthesis' in window) {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'es-CR';
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  // TTS on hover/focus
+  document.addEventListener('mouseover', function(e) {
+    if (!ttsEnabled) return;
+    const target = e.target.closest('[aria-label]');
+    if (target && target.getAttribute('aria-label')) {
+      speak(target.getAttribute('aria-label'));
+    }
+  });
+
+  /* ═══════════════════════════
+     TOAST
+  ═══════════════════════════ */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  /* ═══════════════════════════
+     INIT
+  ═══════════════════════════ */
+  renderBooks('todos', '');
+  renderDigital();
+  renderEvents();
+  renderLoans();
+</script>
+</body>
+</html>
